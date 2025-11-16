@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Seguimiento de Lectura</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+
+  <h1>📚 Seguimiento de Hábitos de Lectura</h1>
+
+  <form id="formLibro">
+    <input id="titulo" placeholder="Título" required />
+    <input id="autor" placeholder="Autor" required />
+    <input id="fechaInicio" type="date" />
+    <input id="fechaFin" type="date" />
+    <input id="calificacion" type="number" min="1" max="10" placeholder="Calificación" />
+    <input id="progreso" type="number" min="0" max="100" placeholder="Progreso (%)" />
+    <button type="submit">Guardar libro</button>
+  </form>
+
+  <hr />
+
+  <h2>Libros registrados</h2>
+  <div id="listaLibros"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
