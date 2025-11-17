@@ -8,23 +8,36 @@
 
 <body>
 
-  <h1>📚 Seguimiento de Hábitos de Lectura</h1>
+  <h1>Seguimiento de Hábitos de Lectura</h1>
 
-  <form id="formLibro">
-    <input id="titulo" placeholder="Título" required />
-    <input id="autor" placeholder="Autor" required />
-    <input id="fechaInicio" type="date" />
-    <input id="fechaFin" type="date" />
-    <input id="calificacion" type="number" min="1" max="10" placeholder="Calificación" />
-    <input id="progreso" type="number" min="0" max="100" placeholder="Progreso (%)" />
-    <button type="submit">Guardar libro</button>
-  </form>
+<section class="form-card">
+  <h2>Agregar libro</h2>
+  <input id="titulo" placeholder="Título" required>
+  <input id="autor" placeholder="Autor" required>
+  <label>Fecha Inicio</label>
+  <input id="fechaInicio" type="date">
+  <label>Fecha Fin</label>
+  <input id="fechaFin" type="date">
+ <input id="calificacion" type="number" min="1" max="10" placeholder="Calificación (1–10)">
+    <input id="progreso" type="number" min="0" max="100" placeholder="Progreso (%)">
+  <button id="btnGuardar" class="btn-primary">Guardar</button>
+</section>
+  
 
   <hr />
 
   <h2>Libros registrados</h2>
-  <div id="listaLibros"></div>
-
-  <script type="module" src="/src/main.js"></script>
+<div id="listaLibros" class="lista"></div>
+<div id="modal" class="modal">
+    <div class="modal-content">
+      <h3>Editar libro</h3>
+      <input id="editTitulo">
+      <input id="editProgreso" type="number">
+      <input id="editCalificacion" type="number">
+      <button id="btnActualizar" class="btn-primary">Actualizar</button>
+      <button id="btnCerrar" class="btn-secondary">Cancelar</button>
+    </div>
+  </div>
+   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
