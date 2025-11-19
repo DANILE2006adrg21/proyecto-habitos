@@ -32,4 +32,9 @@ export class LibrosService {
   async delete(id: string): Promise<Libro | null> {
     return this.libroModel.findByIdAndDelete(id).exec();
   }
+
+  // Buscar libro por ID (necesario para EDITAR)
+  async findOne(id: string): Promise<Libro | null> {
+    return this.libroModel.findById(id).exec();
+  }
 }

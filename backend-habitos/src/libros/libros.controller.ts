@@ -37,4 +37,9 @@ export class LibrosController {
   delete(@Param('id') id: string) {
     return this.librosService.delete(id);
   }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.librosService.findOne(id);
+  }
 }
