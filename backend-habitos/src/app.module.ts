@@ -1,14 +1,21 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
+import { ConfigModule } from '@nestjs/config';
+
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { LibrosModule } from './libros/libros.module';
 
 @Module({
   imports: [
-    MongooseModule.forRoot(
-      'mongodb+srv://admin:Habitos123@cluster0.avauhze.mongodb.net/?appName=Cluster0',
-    ),
+    // Carga variables de entorno (.env) y las vuelve globales
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+
+    // Usa la variable MONGO_URL del .env o de Render
+    MongooseModule.forRoot(process.env.MONGO_URL as string),
+
     LibrosModule,
   ],
   controllers: [AppController],
